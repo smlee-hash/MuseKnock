@@ -18,11 +18,13 @@ const eventCallback = z.object({
     user: entity.optional().catch(undefined),
     text: z.string().optional(),
     ts: z.string().optional(),
+    thread_ts: z.string().optional(),
+    bot_id: z.string().optional(),
     deleted_ts: z.string().optional(),
     reaction: z.string().optional(),
     item: z.object({ type: z.literal('message'), channel: z.string(), ts: z.string() }).optional().catch(undefined),
     message: z
-      .object({ text: z.string().optional(), ts: z.string().optional() })
+      .object({ text: z.string().optional(), ts: z.string().optional(), thread_ts: z.string().optional(), bot_id: z.string().optional() })
       .optional()
       .catch(undefined),
   }),
